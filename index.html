@@ -730,6 +730,8 @@
 #public footer.tr-foot .cfoot-links a { display: inline-block; padding: 0.35rem 0; }
 #public footer.tr-foot .tr-credit { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.22); font-size: 0.82rem; line-height: 1.5; }
 #public footer.tr-foot .founders-link { color: #cdd4e3; }
+#public .tr-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+#public .tr-dust.on { opacity: 1; }
 @keyframes tr-breathe { from { opacity: 0.05; } to { opacity: 0.5; } }
 @keyframes tr-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes tr-rule { from { width: 0; } to { width: 72px; } }
@@ -738,6 +740,7 @@
 @supports (height: 100svh) { @media (min-width: 900px) { #public .tr-hero { min-height: calc(100svh - 3.7rem); } } }
 @media (prefers-reduced-motion: reduce) {
 #public .tr-glow, #public .tr-hero h1 span, #public .tr-rule, #public .tr-btn { animation: none; }
+#public .tr-dust { display: none; }
 }
   </style>
   <script>document.documentElement.classList.add("js");</script>
@@ -903,6 +906,23 @@
         window.addEventListener("scroll", request, { passive: true });
         window.addEventListener("resize", request);
         update();
+      })();
+    </script>
+    <script>
+      /* Poeira dourada (Three.js) sobre a pintura: só depois do load e só se o aparelho aguentar. A pintura segue como fallback. */
+      (function () {
+        var host = document.querySelector(".tr-bg"), hero = document.querySelector(".tr-hero");
+        if (!host || !hero) return;
+        var c = navigator.connection || {};
+        if ((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+            c.saveData || /2g|3g/.test(c.effectiveType || "") ||
+            window.location.search.indexOf("hero3d=off") > -1) return;
+        try { var t = document.createElement("canvas"); if (!(t.getContext("webgl2") || t.getContext("webgl"))) return; } catch (e) { return; }
+        function go() {
+          var run = function () { import("./hero3d.js").then(function (m) { m.start(host, hero); }).catch(function () {}); };
+          if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 3000 }); else setTimeout(run, 1500);
+        }
+        if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
       })();
     </script>
   </div>
