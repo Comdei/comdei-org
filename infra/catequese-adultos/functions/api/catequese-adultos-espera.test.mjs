@@ -213,13 +213,13 @@ assert.equal((await (await post({ ...base, batizado: 'nao_sei', primeira_comunha
   assert.match(sql2, /'lgpd-v3'/);
 
   // texto aprovado do consentimento (lgpd-v2), com o acréscimo aprovado para busca e horário
-  const TEXTO_V2 = 'Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Sei que alguns serviços que guardam estes dados ficam fora do Brasil, como explicado na política de privacidade. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para lucas@comdei.org.';
+  const TEXTO_V3 = 'Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Sei que alguns serviços que guardam estes dados ficam fora do Brasil, como explicado na política de privacidade. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para lucas@comdei.org.';
   const m = html2.match(/id="consentimento"[^>]*><span>(.*?)<\/span><\/label>/s);
   assert.ok(m, 'texto do consentimento não encontrado');
   const textoHtml = m[1].replace(/<[^>]+>/g, '');
-  assert.equal(textoHtml, TEXTO_V2);
+  assert.equal(textoHtml, TEXTO_V3);
   // hash do catálogo = sha256 do texto exato (UTF-8)
-  const hash = createHash('sha256').update(TEXTO_V2, 'utf8').digest('hex');
+  const hash = createHash('sha256').update(TEXTO_V3, 'utf8').digest('hex');
   assert.ok(sql2.includes(`'${hash}'`), 'hash da migração não bate com o texto do consentimento: ' + hash);
 
   // textos que deixaram de ser verdade
@@ -270,7 +270,7 @@ assert.match(html, /id="tri-enviar"[^>]*href="#inscricao"/);
 assert.match(html, /id="inscricao"/);
 assert.match(html, /id="ok"/);
 assert.match(html, /src="\/analytics\.js"/);
-assert.match(html, /PROVISIONAL/);
+assert.match(html, /aviso-privacidade-v0 aceito no pacote B/);
 assert.match(html, /política de privacidade/);
 assert.match(html, /Comdei/);
 const form = fs.readFileSync(site + 'form.js', 'utf8');
