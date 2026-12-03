@@ -6,7 +6,7 @@ Fica em `infra/` e por isso **não** é publicado pelo Firebase (ver `firebase.j
 - Merge neste repo **não** publica o Worker. Deploy só com GO escrito do Lucas, e só depois do SQL manual, nesta ordem:
   1. `migrations/20261102_aviso_privacidade.sql` (se ainda não aplicada), `migrations/20261122_lgpd_v2_busca_horario.sql` e `migrations/20261202_lgpd_v3_art33.sql` (não aplicar pelo CI; não mexe em inscrição já gravada; ativa `lgpd-v3` e mantém `lgpd-v2` ativa);
   2. deploy do Worker, com GO escrito;
-  3. desativar `lgpd-v2` (comando comentado no fim da migração v3), só quando não houver mais aba antiga enviando lgpd-v2. A `lgpd-v1` (comando comentado no fim da migração v2) não tem registro de desativação neste repo: conferir no banco (`interno.consent_versions`) e, se ainda estiver ativa, desativar também.
+  3. desativar `lgpd-v1` e `lgpd-v2` (comandos comentados no fim das migrações v2 e v3), só quando não houver mais aba antiga. Em 02/12 o banco de produção só tinha lgpd-v1 (ativa): a 20261122 nunca foi aplicada, então ela é pré-requisito do Worker v3 (colunas `busca`/`horario` e RPC nova). Ver o RUNBOOK do pacote B.
   Os textos `lgpd-v2` e `lgpd-v3` prometem parar as mensagens com SAIR: não fazer o deploy antes de o atendimento de SAIR existir (vale para lgpd-v2 e lgpd-v3).
   `cd infra/catequese-adultos/worker && npx wrangler deploy -c wrangler.jsonc`
 - **Ordem de publicação do /privacidade (Firebase):** o deploy do Firebase (`/privacidade`, com o art. 33 por consentimento) só sai junto com ou depois de (1) a migração `20261202_lgpd_v3_art33.sql` e (2) o deploy do Worker `lgpd-v3`. Nunca antes: a página passaria a afirmar um consentimento que o formulário em produção ainda não coleta.
