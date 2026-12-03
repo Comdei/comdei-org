@@ -2,7 +2,7 @@ import { normalizar } from './regra.js';
 
 (function () {
   'use strict';
-  var CONSENT_VERSION = 'lgpd-v2';
+  var CONSENT_VERSION = 'lgpd-v3';
   // PROVISIONAL: igual ao aviso acima do botão; pendente de aprovação do Lucas.
   var AVISO_PRIVACIDADE_VERSAO = 'aviso-privacidade-v0';
   var ENDPOINT = '/api/catequese-adultos-espera';

@@ -44,7 +44,7 @@ const base = {
   primeira_comunhao: 'nao_sei',
   maior_18: true,
   consentimento: true,
-  consent_version: 'lgpd-v2',
+  consent_version: 'lgpd-v3',
   aviso_privacidade_versao: AVISO_PRIVACIDADE_VERSAO,
   aviso_privacidade_aceito_em: '1999-01-01T00:00:00.000Z',
   website: '',
@@ -129,7 +129,7 @@ assert.equal(ainda.ok, true);
 assert.equal(semToken.some((c) => c.url.includes('/chat/send/text')), false);
 
 // --- lgpd-v2, msg_optin, regra do batismo, busca e horário ---
-assert.equal(CONSENT_VERSION, 'lgpd-v2');
+assert.equal(CONSENT_VERSION, 'lgpd-v3');
 
 // lgpd-v1 (aba antiga) é recusado com a mensagem de recarregar
 {
@@ -197,7 +197,7 @@ assert.equal((await (await post({ ...base, batizado: 'nao_sei', primeira_comunha
   const form2 = fs.readFileSync(fileURLToPath(new URL('../../site/catequese-adultos/form.js', import.meta.url)), 'utf8');
   const tri = fs.readFileSync(fileURLToPath(new URL('../../site/catequese-adultos/triagem.js', import.meta.url)), 'utf8');
   const regraSrc = fs.readFileSync(fileURLToPath(new URL('../../site/catequese-adultos/regra.js', import.meta.url)), 'utf8');
-  const sql2 = fs.readFileSync(fileURLToPath(new URL('../../migrations/20261122_lgpd_v2_busca_horario.sql', import.meta.url)), 'utf8');
+  const sql2 = fs.readFileSync(fileURLToPath(new URL('../../migrations/20261202_lgpd_v3_art33.sql', import.meta.url)), 'utf8');
   const worker = fs.readFileSync(fileURLToPath(new URL('./catequese-adultos-espera.js', import.meta.url)), 'utf8');
 
   assert.deepEqual([...html2.matchAll(/<input type="checkbox" id="([a-z0-9_]+)"/g)].map((m) => m[1]), ['maior_18', 'consentimento']);
@@ -209,11 +209,11 @@ assert.equal((await (await post({ ...base, batizado: 'nao_sei', primeira_comunha
   assert.equal(/b\.msg_optin/.test(worker), false);
 
   // mesma versão em form.js, Worker e migração
-  assert.match(form2, /CONSENT_VERSION = 'lgpd-v2'/);
-  assert.match(sql2, /'lgpd-v2'/);
+  assert.match(form2, /CONSENT_VERSION = 'lgpd-v3'/);
+  assert.match(sql2, /'lgpd-v3'/);
 
   // texto aprovado do consentimento (lgpd-v2), com o acréscimo aprovado para busca e horário
-  const TEXTO_V2 = 'Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para lucas@comdei.org.';
+  const TEXTO_V2 = 'Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Sei que alguns serviços que guardam estes dados ficam fora do Brasil, como explicado na política de privacidade. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para lucas@comdei.org.';
   const m = html2.match(/id="consentimento"[^>]*><span>(.*?)<\/span><\/label>/s);
   assert.ok(m, 'texto do consentimento não encontrado');
   const textoHtml = m[1].replace(/<[^>]+>/g, '');
@@ -251,7 +251,7 @@ assert.equal((await (await post({ ...base, batizado: 'nao_sei', primeira_comunha
   assert.equal(/^\s*update\s+interno\.catequese_adultos_espera/im.test(sql2), false);
   assert.equal(/^\s*delete\s/im.test(sql2), false);
   assert.match(sql2, /NÃO APLICAR daqui/);
-  assert.match(sql2, /not valid/i);
+  assert.match(sql2, /aditivo/i);
   assert.equal(/^\s*update\s+interno\.consent_versions/im.test(sql2), false, 'desativar lgpd-v1 deve ficar comentado');
 }
 
