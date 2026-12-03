@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comdei — gente comum caminhando junto na fé (prévia de redesenho)</title>
+<meta name="description" content="Acolher quem chega, ajudar uns aos outros e rezar juntos, no Rio de Janeiro.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/anunciacao-1280.jpg">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <nav class="largura topo-linha" aria-label="Principal">
+    <a class="marca" href="./">Comdei</a>
+    <ul class="menu">
+      <li><a href="https://comdei.org/lapa.html">Lapa dos Mercadores</a></li>
+      <li><a href="https://comdei.org/crisma-adultos.html">Crisma de adultos</a></li>
+      <li><a href="https://comdei.org/catequese-infantil.html">Catequese infantil</a></li>
+      <li><a href="https://comdei.org/pesquisa.html">Pesquisa</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="abertura" aria-labelledby="titulo">
+    <div class="pintura" id="pintura">
+      <img id="img-anunciacao" src="img/anunciacao-1280.jpg" width="1280" height="1018" fetchpriority="high"
+           alt="Pintura de Fra Angelico: o anjo Gabriel, de asas douradas, anuncia a Maria, sentada sob uma loggia azul com estrelas.">
+      <canvas id="tela-anunciacao" aria-hidden="true"></canvas>
+    </div>
+    <div class="abertura-texto largura">
+      <h1 id="titulo">Gente comum caminhando junto na fé</h1>
+      <p>Acolher quem chega, ajudar uns aos outros e rezar juntos, do terço de cada dia à Missa de domingo.</p>
+      <p class="acoes">
+        <a class="botao" href="https://comdei.org/catequese-adultos/">Entrar na catequese de adultos</a>
+        <a class="botao-leve" href="https://chat.whatsapp.com/Il31VgeR7qxCis2l0i9qpT">Receber os avisos no WhatsApp</a>
+      </p>
+    </div>
+  </section>
+  <p class="credito largura">Fra Angelico, <cite>A Anunciação</cite>, c. 1430–1432, Museu do Prado. Domínio público, <a href="https://commons.wikimedia.org/wiki/File:La_Anunciaci%C3%B3n,_by_Fra_Angelico,_from_Prado_in_Google_Earth_-_main_panel.jpg">ficha no Wikimedia Commons</a>.</p>
+
+  <section class="faixa largura" aria-labelledby="t-portas">
+    <h2 id="t-portas">O que traz você aqui?</h2>
+    <ul class="portas">
+      <li><a href="https://comdei.org/catequese-adultos/"><strong>Sou adulto e quero batismo, primeira comunhão ou crisma</strong>
+        <span>Catequese de adultos na Igreja Nossa Senhora da Lapa dos Mercadores, a convite da Irmandade. Com o Flávio e o Ramon. Inscrições abertas.</span></a></li>
+      <li><a href="https://comdei.org/catequese-infantil.html"><strong>Tenho filho na idade da catequese</strong>
+        <span>Catequese infantil, com o Padre Vítor. Inscrições abertas.</span></a></li>
+      <li><a href="https://chat.whatsapp.com/Il31VgeR7qxCis2l0i9qpT"><strong>Já frequento e quero os avisos</strong>
+        <span>Comunidade da Comdei no WhatsApp: os avisos do dia a dia e da semana.</span></a></li>
+      <li><a href="https://comdei.org/#sacramentos"><strong>Procuro outro sacramento</strong>
+        <span>Batismo de criança, confissão, matrimônio, unção dos enfermos. Com o Padre Vítor, com calma e no seu tempo.</span></a></li>
+      <li><a href="https://comdei.org/pesquisa.html"><strong>Quero entender os católicos no Brasil</strong>
+        <span>Censo, prática da fé e ritos orientais, com fonte para cada número.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="mapa-secao" id="mapa-secao" aria-labelledby="t-lapa">
+    <div class="mapa" id="mapa">
+      <img id="img-mapa" src="img/mapa-rio-1820-1280.jpg" width="1280" height="929" loading="lazy" decoding="async"
+           alt="Mapa gravado da cidade do Rio de Janeiro em 1820, com o traçado das ruas do centro e a baía.">
+      <canvas id="tela-mapa" aria-hidden="true"></canvas>
+    </div>
+    <div class="mapa-texto largura">
+      <h2 id="t-lapa">Na Igreja Nossa Senhora da Lapa dos Mercadores</h2>
+      <p>No Centro do Rio, a convite da Irmandade de Nossa Senhora da Lapa dos Mercadores e da Venerável Liga dos Devotos, parceiras na missão de evangelização.</p>
+      <p><a href="https://comdei.org/lapa.html">Conhecer a Comdei na Lapa</a></p>
+      <p class="credito">Jacques Arago, mapa da cidade do Rio de Janeiro, 1820. Domínio público, <a href="https://commons.wikimedia.org/wiki/File:Mapa_da_cidade_do_Rio_de_Janeiro.jpg">ficha no Wikimedia Commons</a>.</p>
+    </div>
+  </section>
+
+  <section class="faixa largura" aria-labelledby="t-contato">
+    <h2 id="t-contato">Deixe um contato</h2>
+    <p>Se quiser, avisamos quando houver novidade.</p>
+    <form class="formulario" onsubmit="event.preventDefault(); document.getElementById('aviso-previa').hidden = false;">
+      <label for="nome">Nome (opcional)</label>
+      <input id="nome" name="nome" autocomplete="name">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <button class="botao" type="submit">Entrar na lista</button>
+      <p id="aviso-previa" hidden>Esta é uma prévia: o envio está desligado e nada foi gravado.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="rodape largura">
+  <p>A Comdei é um grupo de fiéis que caminha com a Igreja, no Rio de Janeiro.</p>
+  <p>Prévia de redesenho, fora do ar público. Sem cookies nem medição nesta prévia. <a href="https://comdei.org/privacidade.html">Privacidade</a></p>
+  <p><button class="botao-texto" id="movimento" type="button" aria-pressed="false">Parar animação</button></p>
+</footer>
+<script type="module" src="cena.js"></script>
+</body>
+</html>
