@@ -10,7 +10,7 @@ import { normalizar, BUSCA, HORARIO } from '../../site/catequese-adultos/regra.j
 // lgpd-v3: o contato por WhatsApp e e-mail sobre a catequese faz parte do consentimento principal.
 // Texto e hash ficam em interno.consent_versions (migrations/20261202_lgpd_v3_art33.sql).
 export const CONSENT_VERSION = 'lgpd-v3';
-// PROVISIONAL: texto do aviso acima do botão, pendente de aprovação do Lucas.
+// aviso-privacidade-v0 aceito no pacote B (conferência PO 02/12): texto do aviso acima do botão.
 // Não entra no catálogo interno.consent_versions (lá a versão só pode ser lgpd-vN).
 export const AVISO_PRIVACIDADE_VERSAO = 'aviso-privacidade-v0';
 // Texto aprovado. Único espaço reservado: {nome}. Sem link de grupo e sem datas.
