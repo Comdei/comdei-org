@@ -1,5 +1,5 @@
 -- NÃO APLICAR daqui. Sem CI, sem wrangler.
--- Rodar à mão no SQL editor (aica-prod) ANTES do deploy do Worker. Ordem: 1) este arquivo  2) deploy do Worker (GO escrito)  3) desativar lgpd-v2 (comentado, no fim).
+-- Rodar à mão no SQL editor (aica-prod) ANTES do deploy do Worker. Ordem: 20261102 (conferir) → 20261122 → este arquivo → deploy do Worker (GO) → desativar v1/v2 (comentado, no fim).
 -- Aditivo (tudo aditivo): só ativa lgpd-v3 em interno.consent_versions. lgpd-v2 continua ativa até o deploy; nenhum UPDATE/DELETE em inscrição.
 -- Muda uma frase do consentimento: acrescenta o consentimento específico para transferência internacional (LGPD art. 33, VIII).
 -- Texto lgpd-v3 (UTF-8, exatamente como no index.html, sem o rótulo "Versão do texto"):
@@ -18,4 +18,4 @@ commit;
 -- Depois do deploy do Worker novo, à mão, quando não houver mais aba antiga enviando lgpd-v2:
 -- update interno.consent_versions set ativo = false where finalidade = 'catequese_adultos' and versao = 'lgpd-v2';
 --
--- Rollback do banco (voltar ao Worker anterior, que manda lgpd-v2): reativar lgpd-v2 com ativo = true.
+-- Rollback do banco (voltar ao Worker anterior, que manda lgpd-v1): a lgpd-v1 segue ativa; basta desativar a v3 (update ... set ativo = false where versao = 'lgpd-v3'). Se a v1 já tiver sido desativada, reativá-la com ativo = true.
