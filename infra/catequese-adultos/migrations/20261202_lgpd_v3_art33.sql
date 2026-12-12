@@ -7,11 +7,9 @@
 -- sha256 = bcaf792d7d235aef7e2e6271407d455180727d0ea11b624c682caab6cd8b6278
 begin;
 
-insert into interno.consent_versions (finalidade, versao, ativo, vigente_desde, texto_hash)
-select 'catequese_adultos', 'lgpd-v3', true, now(),
-       'bcaf792d7d235aef7e2e6271407d455180727d0ea11b624c682caab6cd8b6278'
-where not exists (
-  select 1 from interno.consent_versions where finalidade = 'catequese_adultos' and versao = 'lgpd-v3');
+insert into interno.consent_versions (finalidade, versao, texto, texto_sha256, ativo, vigente_desde)
+select 'catequese_adultos', 'lgpd-v3', 'Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Sei que alguns serviços que guardam estes dados ficam fora do Brasil, como explicado na política de privacidade. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para lucas@comdei.org.', 'bcaf792d7d235aef7e2e6271407d455180727d0ea11b624c682caab6cd8b6278', true, now()
+where not exists (select 1 from interno.consent_versions where finalidade='catequese_adultos' and versao='lgpd-v3');
 
 commit;
 
