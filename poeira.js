@@ -15,7 +15,8 @@
       try { m.iniciar(canvas, hero); } catch (e) { canvas.remove(); }
     }).catch(function () {});
   }
-  // Só depois da pintura e do texto: não disputa banda com o LCP.
-  function depois() { ('requestIdleCallback' in window) ? requestIdleCallback(carregar, { timeout: 2000 }) : setTimeout(carregar, 300); }
+  // Só depois da pintura e do texto, com folga de 2,5 s: no 4G não disputa banda nem CPU com a primeira tela.
+  function ocioso() { ('requestIdleCallback' in window) ? requestIdleCallback(carregar, { timeout: 2000 }) : carregar(); }
+  function depois() { setTimeout(ocioso, 2500); }
   if (document.readyState === 'complete') depois(); else addEventListener('load', depois, { once: true });
 })();
