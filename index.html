@@ -741,7 +741,10 @@
 @media (max-width: 560px) { #public .tr-btn { width: 100%; } }
 @media (min-width: 900px) { #public .tr-hero { min-height: calc(100vh - 3.7rem); } }
 @supports (height: 100svh) { @media (min-width: 900px) { #public .tr-hero { min-height: calc(100svh - 3.7rem); } } }
+#public .tr-poeira { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; touch-action: pan-y; opacity: 0; transition: opacity 1.2s ease-out; }
+#public .tr-poeira.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
+#public .tr-poeira { display: none; }
 #public .tr-glow, #public .tr-hero h1 span, #public .tr-rule, #public .tr-btn { animation: none; }
 }
   </style>
@@ -772,6 +775,7 @@
               <div class="tr-glow"></div>
             </div>
           </div>
+          <canvas class="tr-poeira" id="poeira" aria-hidden="true"></canvas>
           <div class="tr-wrap">
             <p class="sr-only">Ao fundo, detalhe de pintura de Gustave Doré: Cristo de pé, com a cruz, no centro de uma luz dourada, cercado por anjos.</p>
             <h1><span>Gente comum</span> <span>caminhando</span> <span>junto na fé</span></h1>
@@ -1271,6 +1275,7 @@
   </script>
   <script src="comunidade.js"></script>
   <script src="nav.js"></script>
+  <script src="poeira.js" defer></script>
   <script src="analytics.js" defer></script>
 </body>
 </html>
