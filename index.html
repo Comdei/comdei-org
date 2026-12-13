@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comdei · Gente comum caminhando junto na fé</title>
-  <meta name="description" content="A Comdei é um grupo de fiéis que caminha com a Igreja, no Rio de Janeiro. Catequese de adultos, formação e sacramentos na Igreja Nossa Senhora da Lapa dos Mercadores, a convite da Irmandade.">
+  <title>Comdei · Catequese de adultos e crianças na Lapa dos Mercadores, Rio</title>
+  <meta name="description" content="Catequese de adultos e de crianças na Igreja Nossa Senhora da Lapa dos Mercadores, no Centro do Rio, a convite da Irmandade. Inscrições abertas. Gente comum caminhando junto na fé.">
   <link rel="canonical" href="https://comdei.org/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Comdei">
   <meta property="og:url" content="https://comdei.org/">
-  <meta property="og:title" content="Comdei · Gente comum caminhando junto na fé">
-  <meta property="og:description" content="Acolher quem chega, ajudar uns aos outros e rezar juntos. Catequese de adultos, formação e sacramentos na Igreja Nossa Senhora da Lapa dos Mercadores.">
+  <meta property="og:title" content="Comdei · Nunca é tarde para fazer a catequese">
+  <meta property="og:description" content="Catequese de adultos e de crianças na Igreja Nossa Senhora da Lapa dos Mercadores, Centro do Rio. Inscrições abertas. #ComdeiOrg">
   <meta property="og:image" content="https://comdei.org/comdei.png">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -741,7 +741,14 @@
 @media (max-width: 560px) { #public .tr-btn { width: 100%; } }
 @media (min-width: 900px) { #public .tr-hero { min-height: calc(100vh - 3.7rem); } }
 @supports (height: 100svh) { @media (min-width: 900px) { #public .tr-hero { min-height: calc(100svh - 3.7rem); } } }
+#public .tr-poeira { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; touch-action: pan-y; opacity: 0; transition: opacity 1.2s ease-out; }
+#public .tr-poeira.on { opacity: 1; }
+#public .tr-olho { margin: 0; font-size: 0.98rem; font-weight: 600; letter-spacing: 0.01em; color: #f1c56a; text-shadow: 0 1px 12px rgba(26, 39, 68, 0.9); animation: tr-rise 0.8s ease-out 0.95s backwards; }
+#public .tr-kids { margin: 0; font-size: 1rem; color: #F4EFE4; text-shadow: 0 1px 12px rgba(26, 39, 68, 0.9); }
+#public .tr-kids a { color: #F4EFE4; border-bottom-color: rgba(241, 197, 106, 0.7); }
 @media (prefers-reduced-motion: reduce) {
+#public .tr-poeira { display: none; }
+#public .tr-olho { animation: none; }
 #public .tr-glow, #public .tr-hero h1 span, #public .tr-rule, #public .tr-btn { animation: none; }
 }
   </style>
@@ -772,17 +779,20 @@
               <div class="tr-glow"></div>
             </div>
           </div>
+          <canvas class="tr-poeira" id="poeira" aria-hidden="true"></canvas>
           <div class="tr-wrap">
             <p class="sr-only">Ao fundo, detalhe de pintura de Gustave Doré: Cristo de pé, com a cruz, no centro de uma luz dourada, cercado por anjos.</p>
-            <h1><span>Gente comum</span> <span>caminhando</span> <span>junto na fé</span></h1>
+            <h1><span>Nunca é tarde</span> <span>para fazer</span> <span>a catequese</span></h1>
             <div class="tr-rule" aria-hidden="true"></div>
+            <p class="tr-olho">Catequese de adultos na Lapa dos Mercadores, Rio · Inscrições abertas</p>
             <a class="tr-btn" href="/catequese-adultos/">Entrar na catequese de adultos</a>
+            <p class="tr-kids">Tem filho? <a href="/catequese-infantil">Catequese das crianças aos sábados, com o Padre Vítor</a></p>
           </div>
         </section>
 
         <div class="tr-panel tr-lede">
           <div class="tr-wrap">
-            <p>Acolher quem chega, ajudar uns aos outros e rezar juntos, do terço de cada dia à Missa de domingo. É assim que a Comdei vive a fé, no Rio de Janeiro.</p>
+            <p>A Comdei é gente comum caminhando junto na fé. Na Igreja Nossa Senhora da Lapa dos Mercadores, no Centro do Rio, a convite da Irmandade, preparamos adultos e crianças para os sacramentos, com calma e no tempo de cada um. Depois do encontro, quem quiser fica para a Missa das 12h15, aos sábados.</p>
           </div>
         </div>
 
@@ -790,20 +800,20 @@
 
         <div class="tr-panel tr-doors" id="caminhos">
           <div class="tr-wrap">
-            <h2>O que traz você aqui?</h2>
+            <h2>Por onde você quer começar?</h2>
 
             <div class="tr-feature" id="catequese-adultos">
-              <p class="tr-state">Inscrições abertas, turma em formação</p>
+              <p class="tr-state">Inscrições abertas · turma em formação</p>
               <a class="tr-main" href="/catequese-adultos/">
                 <b>Sou adulto e quero batismo, primeira comunhão ou crisma</b>
                 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a2744" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
               </a>
-              <p class="tr-desc">Catequese de adultos, conforme a situação de cada um, na Igreja Nossa Senhora da Lapa dos Mercadores, a convite da Irmandade. Com o Flávio e o Ramon.</p>
+              <p class="tr-desc">Nunca fez catequese, parou no meio ou quer completar os sacramentos? Os encontros respeitam a situação de cada um, na Igreja Nossa Senhora da Lapa dos Mercadores (Rua do Ouvidor, 35, Centro). Com os catequistas Flávio e Ramon.</p>
               <a class="tr-also" href="/crisma-adultos">Já é batizado e falta só a crisma? Veja a crisma de adultos</a>
             </div>
 
             <a class="tr-door" href="/catequese-infantil">
-              <span><b>Tenho filho na idade da catequese</b><small>Catequese infantil, com o Padre Vítor. Inscrições abertas.</small></span>
+              <span><b>Tenho filho na idade da catequese</b><small>Catequese das crianças aos sábados, com o Padre Vítor, na Lapa. Inscrições abertas.</small></span>
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1c56a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
             </a>
             <a class="tr-door" data-comunidade href="https://chat.whatsapp.com/Il31VgeR7qxCis2l0i9qpT" target="_blank" rel="noopener">
@@ -841,7 +851,7 @@
 
             <div class="waitlist">
               <h2>Deixe um contato</h2>
-              <p class="cta-lead">Se quiser, avisamos quando houver novidade.</p>
+              <p class="cta-lead">Prefere que a gente fale com você? Deixe um contato e avisamos quando houver turma nova ou novidade.</p>
 
               <form id="waitlist-form" novalidate>
                 <div class="field">
@@ -881,10 +891,10 @@
 
         <footer class="tr-foot">
           <div class="tr-wrap">
-            <p class="tr-brand">A Comdei é um grupo de fiéis que caminha com a Igreja.</p>
+            <p class="tr-brand">Gente comum caminhando junto na fé, com a Igreja.</p>
             <p>Comdei · fundada por Lucas Lima · 2026</p>
             <ul class="cfoot-links"><li><a href="/">Início</a></li><li><a href="/lapa">Lapa dos Mercadores</a></li><li><a href="/catequese-adultos/">Catequese de adultos</a></li><li><a href="/crisma-adultos">Crisma de adultos</a></li><li><a href="/catequese-infantil">Catequese infantil</a></li><li><a href="/lapa#sacramentos">Sacramentos</a></li><li><a href="/pesquisa">Pesquisa</a></li><li><a href="/privacidade">Privacidade</a></li></ul>
-            <p><a href="mailto:lucas@comdei.org">lucas@comdei.org</a> · <a href="mailto:pe.vitor@comdei.org">pe.vitor@comdei.org</a> · <a href="https://instagram.com/comdei_org" target="_blank" rel="noopener">@comdei_org</a></p>
+            <p><a href="mailto:lucas@comdei.org">lucas@comdei.org</a> · <a href="mailto:pe.vitor@comdei.org">pe.vitor@comdei.org</a> · <a href="https://instagram.com/comdei_org" target="_blank" rel="noopener">@comdei_org</a> · #ComdeiOrg</p>
             <p class="tr-credit">Ao fundo: Gustave Doré, «O Triunfo do Cristianismo sobre o Paganismo», 1868. Domínio público. Detalhe da imagem do acervo da Art Gallery of Hamilton; obra completa em <a href="https://commons.wikimedia.org/wiki/File:The_Triumph_Of_Christianity_Over_Paganism.Gustave_Dor%C3%A9.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</p>
             <p class="founders-entry"><a class="founders-link" href="#interno">Acesso interno</a></p>
           </div>
@@ -1271,6 +1281,7 @@
   </script>
   <script src="comunidade.js"></script>
   <script src="nav.js"></script>
+  <script src="poeira.js" defer></script>
   <script src="analytics.js" defer></script>
 </body>
 </html>
