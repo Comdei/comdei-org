@@ -14,7 +14,7 @@
 -- catequese_adultos_mensagens ficam como estão: são o registro do que cada inscrito antigo aceitou.
 --
 -- Pressupostos sobre interno.consent_versions (você só me passou estas colunas):
---   finalidade, versao, ativo, vigente_desde e texto_hash (sha256 hex do texto do consentimento).
+--   finalidade, versao, ativo, vigente_desde e texto e texto_sha256 (sha256 hex do texto do consentimento).
 --   Se existir outra coluna NOT NULL sem default, o INSERT falha e a transação inteira é desfeita.
 --   Se a coluna do hash tiver outro nome, ajuste só o INSERT abaixo.
 --
@@ -30,11 +30,9 @@
 
 begin;
 
-insert into interno.consent_versions (finalidade, versao, ativo, vigente_desde, texto_hash)
-select 'catequese_adultos', 'lgpd-v2', true, now(),
-       '6d95f26ad75539f3fc3d7e45941d06b272470ff32ad8740b7b6410f3b601a4fa'
-where not exists (
-  select 1 from interno.consent_versions where finalidade = 'catequese_adultos' and versao = 'lgpd-v2');
+insert into interno.consent_versions (finalidade, versao, texto, texto_sha256, ativo, vigente_desde)
+select 'catequese_adultos', 'lgpd-v2', 'Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para lucas@comdei.org.', '6d95f26ad75539f3fc3d7e45941d06b272470ff32ad8740b7b6410f3b601a4fa', false, now()
+where not exists (select 1 from interno.consent_versions where finalidade='catequese_adultos' and versao='lgpd-v2');
 
 alter table interno.catequese_adultos_espera
   add column if not exists busca text,

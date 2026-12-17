@@ -107,16 +107,17 @@
       <div class="erro" id="e-maior_18" aria-live="polite"></div>
     </div>
     <div>
-      <label class="ck"><input type="checkbox" id="consentimento" name="consentimento" required aria-describedby="e-consentimento"><span>Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para <a href="mailto:lucas@comdei.org">lucas@comdei.org</a>.</span></label>
+      <label class="ck"><input type="checkbox" id="consentimento" name="consentimento" required aria-describedby="e-consentimento"><span>Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Sei que alguns serviços que guardam estes dados ficam fora do Brasil, como explicado na política de privacidade. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para <a href="mailto:lucas@comdei.org">lucas@comdei.org</a>.</span></label>
       <div class="erro" id="e-consentimento" aria-live="polite"></div>
       <small>Versão do texto: <span id="cv"></span>.</small>
     </div>
-    <!-- PROVISIONAL: texto do aviso de privacidade pendente de aprovação do Lucas. Não tratar como texto final. -->
+    <!-- aviso-privacidade-v0 aceito no pacote B (conferência PO 02/12) -->
     <p class="aviso" id="aviso-privacidade">Ao enviar, a Comdei guarda estes dados para falar com você sobre a catequese de adultos. Leia a <a href="/privacidade">política de privacidade</a>.</p>
     <small>Versão do aviso: <span id="av"></span>.</small>
     <button class="btn" type="submit" id="enviar">Entrar na lista de espera</button>
     <div class="erro" id="e-geral" aria-live="polite"></div>
   </form>
+  <p class="aviso" id="aviso-finalidade-prazo">Para quê: avisar você quando abrir turma. Por quanto tempo: até 12 meses depois da sua inscrição, se nenhuma turma começar nesse prazo; se você entrar na turma, até o fim da preparação. Depois apagamos. Dúvidas ou pedidos: <a href="mailto:lucas@comdei.org">lucas@comdei.org</a>.</p>
   </div>
 
   <div class="ok" id="ok" hidden tabindex="-1">
@@ -135,7 +136,7 @@
   </section>
 
   <p class="menores">Para menores: crisma infantil aos sábados, às 11h.</p>
-  <footer>Comdei · os dados ficam guardados por até 24 meses e depois são apagados.</footer>
+  <footer>Comdei · na lista de espera, os dados ficam guardados por até 12 meses e depois são apagados.</footer>
 </main>
 <script type="module" src="/catequese-adultos/form.js"></script>
 <script type="module" src="/catequese-adultos/triagem.js"></script>
