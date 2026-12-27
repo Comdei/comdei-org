@@ -1,0 +1,14 @@
+// PRODUÇÃO (só com GO do Lucas). Worker separado do comdei-catequese: o segredo do banco e a lista de e-mails ficam só aqui.
+// Sem workers.dev e sem prévia pública: a única entrada é comdei.org/inscritos, atrás do Cloudflare Access.
+// Segredos (wrangler secret put): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ACCESS_AUD, EMAILS_PERMITIDOS, ACCESS_TEAM_DOMAIN.
+{
+  "name": "comdei-inscritos",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "account_id": "9d474487a2ebcd67db2c5f6b2bdc3296",
+  "routes": [
+    { "pattern": "comdei.org/inscritos*", "zone_name": "comdei.org" }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}
