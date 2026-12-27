@@ -15,7 +15,7 @@ Resposta sempre com `Cache-Control: private, no-store`, `X-Robots-Tag: noindex, 
 O Worker só chama `public.catequese_inscritos_painel()`, que devolve nome, WhatsApp, data da primeira inscrição e situação. Sem e-mail, bairro, sacramentos, origem ou IP. Ignora inscrição vencida (`expires_at`), o registro de teste e repetição (mesmo WhatsApp aparece uma vez). EXECUTE só para `service_role`.
 
 ## Arquivos
-- `src/index.js` rota e cabeçalhos · `src/acesso.js` conferência do crachá · `src/pagina.js` HTML
+- `src/index.js` rota e cabeçalhos; `src/acesso.js` conferência do crachá; `src/pagina.js` HTML
 - `migrations/20261228_inscritos_painel.sql` coluna `situacao` + função. **Não aplicada em produção**; testada numa transação desfeita com dados inventados.
 - `tests/` 9 testes (`npm test`), dados 100% inventados, `gerar-previa.mjs` gera a prévia
 
