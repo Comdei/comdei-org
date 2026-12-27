@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   AVISO_PRIVACIDADE_VERSAO,
   CONSENT_VERSION,
+  PRAZO_MESES,
   TEXTO_BOAS_VINDAS,
   handle,
   paramsRpc,
@@ -44,7 +45,7 @@ const base = {
   primeira_comunhao: 'nao_sei',
   maior_18: true,
   consentimento: true,
-  consent_version: 'lgpd-v3',
+  consent_version: 'lgpd-v4',
   aviso_privacidade_versao: AVISO_PRIVACIDADE_VERSAO,
   aviso_privacidade_aceito_em: '1999-01-01T00:00:00.000Z',
   website: '',
@@ -103,6 +104,14 @@ assert.equal(rpcBody.p_aviso_privacidade_versao, AVISO_PRIVACIDADE_VERSAO);
 assert.match(rpcBody.p_aviso_privacidade_aceito_em, /^\d{4}-\d{2}-\d{2}T/);
 const mail = JSON.parse(semFlag.find((c) => c.url.includes('formspree.io')).init.body);
 assert.equal(mail.destino, 'lucas@comdei.org');
+// aviso neutro: assunto sem "catequese" e nenhum dado do inscrito (nem sacramento) no corpo
+assert.equal(mail._subject, 'Comdei: nova inscrição recebida');
+assert.deepEqual(Object.keys(mail).sort(), ['_subject', 'data', 'destino']);
+for (const pessoal of ['Pessoa Exemplo', '21987654321', '987654321', 'batizado', 'comunhao', 'bairro', 'catequese']) {
+  assert.equal(JSON.stringify(mail).toLowerCase().includes(pessoal.toLowerCase()), false, 'aviso traz ' + pessoal);
+}
+// sem a variável FORMSPREE_ENDPOINT o aviso ainda sai (endereço padrão no código)
+assert.equal(semFlag.find((c) => c.url.includes('formspree.io')).url.startsWith('https://formspree.io/f/'), true);
 assert.equal(JSON.stringify(mail).includes('aulas gravadas'), false);
 
 const dup = mock(true);
@@ -129,11 +138,12 @@ assert.equal(ainda.ok, true);
 assert.equal(semToken.some((c) => c.url.includes('/chat/send/text')), false);
 
 // --- lgpd-v2, msg_optin, regra do batismo, busca e horário ---
-assert.equal(CONSENT_VERSION, 'lgpd-v3');
+assert.equal(CONSENT_VERSION, 'lgpd-v4');
 
-// lgpd-v1 (aba antiga) é recusado com a mensagem de recarregar
-{
-  const res = await post({ ...base, consent_version: 'lgpd-v1' });
+// lgpd-v1 e lgpd-v3 (aba antiga, texto com 12 meses) são recusados com a mensagem de recarregar:
+// assim nenhuma inscrição nova grava prazo de 2 anos sob um texto que não diz isso
+for (const velha of ['lgpd-v1', 'lgpd-v3']) {
+  const res = await post({ ...base, consent_version: velha });
   assert.equal(res.status, 422);
   const j = await res.json();
   assert.match(j.erros.consent_version, /Recarregue a página/);
@@ -209,18 +219,38 @@ assert.equal((await (await post({ ...base, batizado: 'nao_sei', primeira_comunha
   assert.equal(/b\.msg_optin/.test(worker), false);
 
   // mesma versão em form.js, Worker e migração
-  assert.match(form2, /CONSENT_VERSION = 'lgpd-v3'/);
+  assert.match(form2, /CONSENT_VERSION = 'lgpd-v4'/);
   assert.match(sql2, /'lgpd-v3'/);
+  const sql4 = fs.readFileSync(fileURLToPath(new URL('../../migrations/20261227_prazo_por_versao_lgpd_v4.sql', import.meta.url)), 'utf8');
+  assert.match(sql4, /'lgpd-v4'/);
 
   // texto aprovado do consentimento (lgpd-v2), com o acréscimo aprovado para busca e horário
   const TEXTO_V3 = 'Autorizo a Comdei (associação em constituição) a guardar estes dados, inclusive a informação sobre sacramentos, o que procuro na catequese e o horário que prefiro para os encontros, e a falar comigo por WhatsApp e e-mail sobre a catequese de adultos: confirmação da inscrição, formação da turma e avisos dos encontros. Os dados não são compartilhados nem usados para outro fim. Sei que alguns serviços que guardam estes dados ficam fora do Brasil, como explicado na política de privacidade. Posso pedir para ver, corrigir ou apagar meus dados, ou para parar de receber mensagens, a qualquer momento: respondendo SAIR ou escrevendo para lucas@comdei.org.';
+  // lgpd-v4 = lgpd-v3 + a frase do prazo de 2 anos (só para inscrições novas; as antigas ficam em 12 meses)
+  const TEXTO_V4 = TEXTO_V3.replace('Os dados não são compartilhados nem usados para outro fim. ',
+    'Os dados não são compartilhados nem usados para outro fim. Ficam guardados por até 2 anos depois da inscrição ou, se eu entrar na turma, até o fim da preparação, e depois são apagados. ');
+  assert.notEqual(TEXTO_V4, TEXTO_V3);
   const m = html2.match(/id="consentimento"[^>]*><span>(.*?)<\/span><\/label>/s);
   assert.ok(m, 'texto do consentimento não encontrado');
   const textoHtml = m[1].replace(/<[^>]+>/g, '');
-  assert.equal(textoHtml, TEXTO_V3);
-  // hash do catálogo = sha256 do texto exato (UTF-8)
-  const hash = createHash('sha256').update(TEXTO_V3, 'utf8').digest('hex');
-  assert.ok(sql2.includes(`'${hash}'`), 'hash da migração não bate com o texto do consentimento: ' + hash);
+  assert.equal(textoHtml, TEXTO_V4);
+  // hash do catálogo = sha256 do texto exato (UTF-8); v3 segue intacta na migração antiga
+  const hash3 = createHash('sha256').update(TEXTO_V3, 'utf8').digest('hex');
+  assert.ok(sql2.includes(`'${hash3}'`), 'hash da migração lgpd-v3 mudou: ' + hash3);
+  const hash = createHash('sha256').update(TEXTO_V4, 'utf8').digest('hex');
+  assert.ok(sql4.includes(`'${hash}'`), 'hash da migração lgpd-v4 não bate com o texto do consentimento: ' + hash);
+  assert.ok(sql4.includes(TEXTO_V4), 'texto da migração lgpd-v4 difere do index.html');
+
+  // prazo: a mesma promessa em 4 lugares (texto, aviso, rodapé, constante) e na migração (prazo_meses = 24 só na v4)
+  assert.equal(PRAZO_MESES, 24);
+  assert.match(html2, /id="aviso-finalidade-prazo">[^<]*até 2 anos depois da sua inscrição/);
+  assert.match(html2, /<footer>[^<]*por até 2 anos e depois/);
+  assert.equal(/12 meses/.test(html2), false, 'index.html ainda promete 12 meses');
+  assert.match(sql4, /prazo_meses = 12 where finalidade = 'catequese_adultos'/);
+  assert.match(sql4, /'21b5b1814dda0ae5170eb9f1853f42719d81fa58c4448cc77aec3ae0edea8cd9', false, now\(\), 24/);
+  assert.match(sql4, /before insert on interno\.catequese_adultos_espera/);
+  // o consentimento antigo não pode ser reescrito pela nova migração
+  assert.equal(/update\s+interno\.consent_versions\s+set\s+(texto|versao|texto_sha256)/i.test(sql4), false);
 
   // textos que deixaram de ser verdade
   for (const velho of ['Nada fica guardado', 'Nada do que você respondeu', 'para os catequistas já saberem', '5 perguntas rápidas', 'mensagens de boas-vindas e lembretes']) {

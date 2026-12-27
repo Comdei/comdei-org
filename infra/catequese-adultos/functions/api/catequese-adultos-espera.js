@@ -7,9 +7,13 @@
 
 import { normalizar, BUSCA, HORARIO } from '../../site/catequese-adultos/regra.js';
 
-// lgpd-v3: o contato por WhatsApp e e-mail sobre a catequese faz parte do consentimento principal.
-// Texto e hash ficam em interno.consent_versions (migrations/20261202_lgpd_v3_art33.sql).
-export const CONSENT_VERSION = 'lgpd-v3';
+// lgpd-v4: o texto diz que os dados ficam guardados por até 2 anos. O contato por WhatsApp e e-mail faz parte do consentimento principal.
+// Texto e hash ficam em interno.consent_versions (migrations/20261227_prazo_por_versao_lgpd_v4.sql).
+export const CONSENT_VERSION = 'lgpd-v4';
+// Prazo prometido pelo texto da versão acima. Quem grava o prazo de verdade é o banco: um gatilho calcula
+// expires_at pelo prazo_meses da versão em interno.consent_versions (lgpd-v1 a v3 = 12, lgpd-v4 = 24).
+// O teste confere que esta constante, o texto da página e a migração dizem o mesmo.
+export const PRAZO_MESES = 24;
 // aviso-privacidade-v0 aceito no pacote B (conferência PO 02/12): texto do aviso acima do botão.
 // Não entra no catálogo interno.consent_versions (lá a versão só pode ser lgpd-vN).
 export const AVISO_PRIVACIDADE_VERSAO = 'aviso-privacidade-v0';
@@ -18,6 +22,8 @@ export const TEXTO_BOAS_VINDAS =
   'Olá, {nome}! Aqui é o Lucas, da Comdei. Recebi sua inscrição na catequese de adultos. Quando a turma estiver formada e as datas dos encontros forem marcadas, mando por aqui o link do grupo e o calendário. Se tiver qualquer dúvida, é só responder esta mensagem. Que Deus te abençoe!';
 // E-mail interno. O formulário público do site já avisa lucas@comdei.org.
 // FORMSPREE_ENDPOINT (env do Worker) substitui o endereço; a URL abaixo não é segredo.
+// Com o endereço padrão no código o aviso não para em silêncio se a variável faltar no Worker
+// (hipótese para os avisos parados desde 15/11; a confirmação depende de ler o Worker no ar).
 const NOTIFY_TO = 'lucas@comdei.org';
 const FORMSPREE_PADRAO = 'https://formspree.io/f/xyeyllry';
 const RPC = 'catequese_adultos_inscrever';
@@ -158,7 +164,7 @@ export async function handle(request, env = {}) {
   if (!v.ok) { log('invalido', { campos: Object.keys(v.erros) }); return json({ ok: false, erros: v.erros }, 422); }
 
   const now = new Date();
-  const expires = new Date(now); expires.setUTCMonth(expires.getUTCMonth() + 24);
+  const expires = new Date(now); expires.setUTCMonth(expires.getUTCMonth() + PRAZO_MESES);
   const referrer = clean(body.referrer, 300) || clean(request.headers.get('referer'), 300) || null;
   const registro = { ...v.registro, referrer, consent_at: now.toISOString(), ip_hash, expires_at: expires.toISOString(),
     // horário do aceite do aviso, no relógio do Worker (ISO). O cliente não manda essa data.
@@ -237,19 +243,13 @@ export async function enviarBoasVindasNovaInscricao(env, registro, fetchImpl = f
 export async function notificarInscricao(env, registro, fetchImpl = fetch) {
   const endpoint = String((env && env.FORMSPREE_ENDPOINT) || FORMSPREE_PADRAO).trim();
   if (!endpoint) return { enviado: false, motivo: 'sem_endpoint' };
+  // Aviso neutro (minimização LGPD): assunto sem a palavra catequese e sem dado do inscrito.
+  // Nome, WhatsApp, e-mail, bairro e sacramentos ficam só no banco (Supabase). Data e hora em UTC.
   const payload = {
-    _subject: 'Comdei: nova inscrição na catequese de adultos',
+    _subject: 'Comdei: nova inscrição recebida',
     destino: NOTIFY_TO,
-    nome: registro.nome,
-    whatsapp: registro.whatsapp,
-    bairro_cidade: registro.bairro_cidade,
-    email_inscrito: registro.email || '',
-    batizado: registro.batizado,
-    primeira_comunhao: registro.primeira_comunhao,
-    aviso_privacidade_versao: registro.aviso_privacidade_versao,
-    aviso_privacidade_aceito_em: registro.aviso_privacidade_aceito_em,
+    data: new Date().toISOString(),
   };
-  if (registro.email) payload.email = registro.email;
   let r;
   try {
     r = await fetchImpl(endpoint, {

@@ -2,7 +2,7 @@ import { normalizar } from './regra.js';
 
 (function () {
   'use strict';
-  var CONSENT_VERSION = 'lgpd-v3';
+  var CONSENT_VERSION = 'lgpd-v4';
   // aviso-privacidade-v0 aceito no pacote B (conferência PO 02/12); igual ao aviso acima do botão.
   var AVISO_PRIVACIDADE_VERSAO = 'aviso-privacidade-v0';
   var ENDPOINT = '/api/catequese-adultos-espera';
